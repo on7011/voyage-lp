@@ -8,31 +8,23 @@
   padding: 0 7%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   background: #fff;
 }
 
 .logo {
-  font-size: 32px;
-  font-weight: 800;
-  color: #3398e8;
-  font-family: cursive;
+  display: block;
+  height: 48px;
+  width: auto;
 }
 
 .nav {
   display: flex;
-  gap: 36px;
+  gap: 28px;
   font-size: 14px;
   font-weight: 700;
-}
-
-.headerButton {
-  padding: 12px 22px;
-  border-radius: 999px;
-  background: #168bea;
-  color: white;
-  font-size: 14px;
-  font-weight: 700;
+  margin-left: auto;
+  margin-right: 18px;
 }
 
 .hero {
@@ -63,6 +55,22 @@
   letter-spacing: 0.05em;
 }
 
+.heroTitleMobile,
+.howtoTitleMobile {
+  display: none;
+}
+
+.heroLeadMobile,
+.heroShowcaseMobile {
+  display: none;
+}
+
+.heroFeatureList {
+  margin: 0 0 34px;
+  padding: 0;
+  list-style: none;
+}
+
 .heroText p {
   margin: 0 0 28px;
   font-size: 17px;
@@ -70,41 +78,60 @@
   font-weight: 600;
 }
 
-.heroText ul {
-  margin: 0 0 34px;
-  padding: 0;
-  list-style: none;
-}
-
 .heroText li {
   margin: 13px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-size: 16px;
   font-weight: 700;
 }
 
 .heroText li::before {
   content: "✓";
-  margin-right: 12px;
-  color: #168bea;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: #168bea;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
   font-weight: 900;
 }
 
-.appStoreButton {
+.appStoreBadgeLink {
   display: inline-flex;
-  flex-direction: column;
-  padding: 9px 24px;
-  border-radius: 12px;
-  background: #000;
-  color: #fff;
-  line-height: 1.1;
+  align-items: center;
 }
 
-.appStoreButton span {
-  font-size: 12px;
+.appStoreBadgeImage {
+  display: block;
+  width: 190px;
+  height: auto;
 }
 
-.appStoreButton strong {
-  font-size: 26px;
+.heroTitleMobileLine {
+  white-space: nowrap;
+}
+
+.heroShowcasePhoneImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ctaButton,
+.headerButton {
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #168bea;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .phoneMock {
@@ -114,90 +141,10 @@
   align-self: flex-end;
 }
 
-.phone {
-  width: 310px;
-  height: 620px;
-  padding: 18px;
-  border: 12px solid #111;
-  border-radius: 44px;
-  background: #fff;
-  box-shadow: 0 28px 60px rgba(0, 40, 90, 0.2);
-}
-
-.phoneTop {
-  width: 110px;
-  height: 22px;
-  margin: -8px auto 16px;
-  border-radius: 0 0 16px 16px;
-  background: #111;
-}
-
-.phoneContent {
-  font-size: 12px;
-}
-
-.appLogo {
-  margin-bottom: 14px;
-  color: #3398e8;
-  font-size: 24px;
-  font-weight: 800;
-  font-family: cursive;
-}
-
-.tripCard {
-  height: 160px;
-  padding: 18px;
-  display: flex;
-  align-items: flex-end;
-  border-radius: 16px;
-  color: white;
-  background: linear-gradient(135deg, #0d4e9b, #8fd0ff);
-}
-
-.tripCard span {
+.phoneImage {
   display: block;
-  margin-top: 6px;
-  font-size: 11px;
-}
-
-.iconRow {
-  margin: 18px 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  text-align: center;
-}
-
-.iconRow span {
-  padding: 10px 2px;
-  border-radius: 14px;
-  background: #f2f8ff;
-}
-
-.iconRow small {
-  display: block;
-  margin-top: 4px;
-  font-size: 9px;
-}
-
-.scheduleBox {
-  padding: 16px;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 4px 20px rgba(0, 50, 100, 0.08);
-}
-
-.scheduleBox h3 {
-  margin: 0 0 12px;
-}
-
-.scheduleBox p {
-  margin: 10px 0;
-}
-
-.scheduleBox span {
-  margin-right: 14px;
-  color: #6d7e91;
+  width: 360px;
+  height: auto;
 }
 
 .section {
@@ -223,12 +170,12 @@
 .featureGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  gap: 20px;
 }
 
 .featureCard {
   min-height: 220px;
-  padding: 38px 28px;
+  padding: 38px 20px;
   border: 1px solid #e4edf6;
   border-radius: 16px;
   background: #fff;
@@ -237,7 +184,14 @@
 
 .featureIcon {
   margin-bottom: 18px;
-  font-size: 46px;
+  display: flex;
+  justify-content: center;
+}
+
+.featureIconImage {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
 }
 
 .featureCard h3 {
@@ -271,15 +225,39 @@
 }
 
 .stepIcon {
-  width: 94px;
-  height: 94px;
+  width: 100px;
+  height: 100px;
   margin: 0 auto 20px;
   display: grid;
   place-items: center;
+  overflow: hidden;
   border-radius: 50%;
-  background: white;
-  font-size: 42px;
+  background: #fff;
   box-shadow: 0 10px 30px rgba(0, 70, 130, 0.08);
+}
+
+.stepIconImage {
+  display: block;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.stepIconImagePlan {
+  transform: translate(0, 0);
+}
+
+.stepIconImageFlight {
+  transform: translate(0, 0);
+}
+
+.stepIconImageCamera {
+  transform: translate(0, 0);
+}
+
+.stepIconImageHeart {
+  transform: translate(0, 1px);
 }
 
 .stepItem h3 {
@@ -324,10 +302,23 @@
   height: 100%;
   display: grid;
   place-items: center;
+  overflow: hidden;
   border-radius: 20px;
   background: linear-gradient(180deg, #eaf7ff, #fff);
   color: #168bea;
   font-weight: 800;
+}
+
+.screenshotRawImage {
+  display: block;
+  width: 200px;
+  height: auto;
+}
+
+.screenshotItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .screenshotItem p {
@@ -351,10 +342,13 @@
   height: 84px;
   display: grid;
   place-items: center;
-  border: 1px solid #cce8ff;
-  border-radius: 50%;
-  background: white;
-  font-size: 40px;
+}
+
+.ctaIconImage {
+  display: block;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
 }
 
 .cta h2 {
@@ -382,32 +376,241 @@
   font-weight: 600;
 }
 
+.footerLinkButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(7, 31, 73, 0.42);
+  backdrop-filter: blur(8px);
+}
+
+.modalOverlay[hidden] {
+  display: none;
+}
+
+.contactModal {
+  position: relative;
+  width: min(100%, 560px);
+  padding: 34px 34px 30px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 28px 80px rgba(7, 31, 73, 0.2);
+}
+
+.contactModal h2 {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 34px;
+  letter-spacing: 0.04em;
+}
+
+.modalLead {
+  margin: 0 0 26px;
+  text-align: center;
+  color: #35516e;
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 600;
+}
+
+.modalCloseButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f2f8fd;
+  color: #35516e;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.formLabel {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.formInput,
+.formTextarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d5e4f1;
+  border-radius: 14px;
+  background: #fff;
+  color: #071f49;
+  font: inherit;
+}
+
+.formInput:focus,
+.formTextarea:focus {
+  outline: none;
+  border-color: #168bea;
+  box-shadow: 0 0 0 4px rgba(22, 139, 234, 0.12);
+}
+
+.formTextarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.modalActions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.modalCancelButton,
+.modalSubmitButton {
+  min-width: 112px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modalCancelButton {
+  border: 1px solid #d5e4f1;
+  background: #fff;
+  color: #35516e;
+}
+
+.modalSubmitButton {
+  border: 0;
+  background: #168bea;
+  color: #fff;
+}
+
+.modalSubmitButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .footer p {
   color: #35516e;
   font-size: 13px;
+  white-space: nowrap;
 }
 
 @media (max-width: 900px) {
   .header {
-    padding: 0 20px;
+    height: auto;
+    padding: 16px 20px;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    height: 44px;
   }
 
   .nav {
     display: none;
   }
 
+  .headerButton {
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+
   .hero {
-    padding: 40px 24px 0;
+    min-height: auto;
+    padding: 40px 24px 48px;
     flex-direction: column;
+    align-items: center;
+    gap: 28px;
     text-align: center;
+  }
+
+  .heroText {
+    max-width: 100%;
+    padding-top: 0;
   }
 
   .heroText h1 {
     font-size: 40px;
   }
 
+  .heroText p {
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  .heroText ul {
+    width: min(100%, 360px);
+    margin: 0 auto 30px;
+  }
+
+  .heroText li {
+    margin: 10px 0;
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 15px;
+  }
+
+  .appStoreBadgeImage {
+    width: 180px;
+  }
+
   .phoneMock {
-    margin: 36px auto 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 8px auto 0;
+    align-self: center;
+  }
+
+  .phoneImage {
+    width: min(100%, 320px);
+    margin: 0 auto;
+  }
+
+  .section,
+  .howto {
+    padding: 60px 24px;
+  }
+
+  .section h2,
+  .howto h2 {
+    font-size: 28px;
+    line-height: 1.4;
+  }
+
+  .underline {
+    margin: 18px auto 34px;
   }
 
   .featureGrid,
@@ -415,18 +618,346 @@
     grid-template-columns: 1fr;
   }
 
+  .featureGrid {
+    gap: 16px;
+  }
+
+  .featureCard {
+    min-height: auto;
+    padding: 28px 18px;
+  }
+
+  .featureIconImage {
+    width: 88px;
+    height: 88px;
+  }
+
+  .stepGrid {
+    margin-top: 40px;
+    gap: 30px;
+  }
+
+  .stepItem {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .stepIcon {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 16px;
+  }
+
   .arrow {
     display: none;
   }
 
   .screenshotGrid {
+    margin-top: 40px;
     justify-content: flex-start;
+    gap: 20px;
+    padding: 0 6px 10px;
     overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .screenshotItem {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .screenshotRawImage {
+    width: 170px;
   }
 
   .cta,
   .footer {
     flex-direction: column;
     text-align: center;
+  }
+
+  .cta {
+    margin: 0 24px 40px;
+    padding: 28px 24px;
+    gap: 20px;
+  }
+
+  .cta h2 {
+    font-size: 26px;
+  }
+
+  .cta p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .footer {
+    padding: 32px 24px;
+    gap: 18px;
+  }
+
+  .footer nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 24px;
+  }
+
+  .footer p {
+    white-space: normal;
+    line-height: 1.7;
+  }
+
+  .contactModal {
+    padding: 28px 20px 22px;
+    border-radius: 24px;
+  }
+
+  .contactModal h2 {
+    font-size: 28px;
+  }
+
+  .modalActions {
+    flex-direction: column-reverse;
+  }
+
+  .modalCancelButton,
+  .modalSubmitButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .logo {
+    height: 40px;
+  }
+
+  .headerButton {
+    display: none;
+  }
+
+  .hero {
+    padding: 28px 16px 40px;
+    gap: 24px;
+  }
+
+  .heroText h1 {
+    margin-bottom: 20px;
+    font-size: 26px;
+    line-height: 1.42;
+    letter-spacing: 0.01em;
+  }
+
+  .heroTitleDesktop,
+  .howtoTitleDesktop,
+  .heroLeadDesktop,
+  .heroFeatureList,
+  .phoneMock {
+    display: none;
+  }
+
+  .heroTitleMobile,
+  .howtoTitleMobile,
+  .heroLeadMobile,
+  .heroShowcaseMobile {
+    display: inline;
+  }
+
+  .heroLeadMobile {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .heroText p {
+    margin-bottom: 22px;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .heroText li {
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .heroText li::before {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+
+  .appStoreBadgeImage {
+    width: 175px;
+  }
+
+  .heroShowcaseMobile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 164px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 358px;
+    margin: 0 auto;
+  }
+
+  .heroFeatureStack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .heroFeatureStackRight {
+    text-align: left;
+  }
+
+  .heroFeaturePill {
+    padding: 12px 8px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 12px 24px rgba(8, 44, 85, 0.08);
+    color: #0d2d63;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .heroShowcasePhone {
+    display: flex;
+    justify-content: center;
+  }
+
+  .heroShowcasePhoneImage {
+    width: 164px;
+  }
+
+  .section,
+  .howto {
+    padding: 52px 16px;
+  }
+
+  .section h2,
+  .howto h2 {
+    font-size: 24px;
+  }
+
+  .underline {
+    margin: 14px auto 28px;
+  }
+
+  .featureCard {
+    padding: 24px 16px;
+    border-radius: 14px;
+  }
+
+  .featureIconImage {
+    width: 76px;
+    height: 76px;
+  }
+
+  .featureCard h3,
+  .stepItem h3 {
+    font-size: 16px;
+  }
+
+  .featureCard p,
+  .stepItem p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .stepGrid {
+    margin-top: 32px;
+    gap: 24px;
+  }
+
+  .stepIcon {
+    width: 88px;
+    height: 88px;
+  }
+
+  .stepIconImage {
+    width: 54px;
+    height: 54px;
+  }
+
+  .screenshotGrid {
+    gap: 16px;
+    padding: 0 2px 8px;
+  }
+
+  .screenshotRawImage {
+    width: 148px;
+  }
+
+  .screenshotItem p {
+    margin-top: 14px;
+    font-size: 14px;
+  }
+
+  .cta {
+    margin: 0 16px 32px;
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .ctaIcon {
+    width: 72px;
+    height: 72px;
+  }
+
+  .ctaIconImage {
+    width: 74px;
+    height: 74px;
+  }
+
+  .cta h2 {
+    font-size: 22px;
+  }
+
+  .ctaButton {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer {
+    padding: 28px 16px;
+  }
+
+  .footer nav {
+    gap: 12px 18px;
+    font-size: 13px;
+  }
+
+  .modalOverlay {
+    padding: 16px;
+  }
+
+  .contactModal {
+    padding: 24px 16px 18px;
+    border-radius: 20px;
+  }
+
+  .contactModal h2 {
+    font-size: 24px;
+  }
+
+  .modalLead {
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+
+  .formInput,
+  .formTextarea {
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+
+  .formTextarea {
+    min-height: 150px;
   }
 }
