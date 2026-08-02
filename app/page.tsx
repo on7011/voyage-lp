@@ -101,7 +101,7 @@ const screenshots = [
 const APP_STORE_URL = siteConfig.appStoreUrl;
 const TERMS_OF_SERVICE_URL = siteConfig.termsUrl;
 const PRIVACY_POLICY_URL = siteConfig.privacyUrl;
-const CONTACT_EMAIL = "nao.ohashi@lifebox.co.jp";
+const CONTACT_EMAIL = "lb.biz@lifebox.co.jp";
 const CONTACT_SUBJECT_PREFIX = "voyage LPからのお問い合わせ";
 const CONTACT_MODAL_SCRIPT = `
 (() => {
@@ -211,7 +211,7 @@ export default function Home() {
           width={1983}
           height={793}
           sizes="(max-width: 640px) 100px, 120px"
-          className={styles.logo}
+          className={`${styles.logoBase} ${styles.headerLogo}`}
           priority
         />
         <nav className={styles.nav}>
@@ -470,7 +470,7 @@ export default function Home() {
           width={1983}
           height={793}
           sizes="(max-width: 640px) 100px, 120px"
-          className={styles.logo}
+          className={`${styles.logoBase} ${styles.footerLogo}`}
         />
         <nav>
           <a href={TERMS_OF_SERVICE_URL} target="_blank" rel="noreferrer">利用規約</a>

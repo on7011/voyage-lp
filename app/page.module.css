@@ -12,11 +12,17 @@
   background: #fff;
 }
 
-.logo {
+.logoBase {
   display: block;
-  height: 48px;
+  height: 70px;
   width: auto;
 }
+
+.headerLogo {
+  transform: translateY(12px);
+}
+
+.footerLogo {}
 
 .nav {
   display: flex;
@@ -544,7 +550,7 @@
     flex-wrap: wrap;
   }
 
-  .logo {
+  .logoBase {
     height: 44px;
   }
 
@@ -750,7 +756,7 @@
     gap: 12px;
   }
 
-  .logo {
+  .logoBase {
     height: 40px;
   }
 
