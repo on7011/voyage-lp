@@ -149,7 +149,17 @@
 
 .section {
   padding: 72px 7%;
+  scroll-margin-top: 24px;
   text-align: center;
+}
+
+.sectionLead {
+  width: min(100%, 760px);
+  margin: 0 auto 34px;
+  color: #35516e;
+  font-size: 15px;
+  line-height: 1.9;
+  font-weight: 600;
 }
 
 .section h2,
@@ -209,6 +219,7 @@
 
 .howto {
   padding: 74px 7%;
+  scroll-margin-top: 24px;
   text-align: center;
   background: linear-gradient(180deg, #eef8ff 0%, #f8fcff 100%);
 }
@@ -622,6 +633,12 @@
     gap: 16px;
   }
 
+  .sectionLead {
+    margin-bottom: 28px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
   .featureCard {
     min-height: auto;
     padding: 28px 18px;
@@ -852,6 +869,12 @@
   .featureCard {
     padding: 24px 16px;
     border-radius: 14px;
+  }
+
+  .sectionLead {
+    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.75;
   }
 
   .featureIconImage {

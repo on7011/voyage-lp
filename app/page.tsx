@@ -1,67 +1,106 @@
+import Image from "next/image";
 import styles from "./page.module.css";
+import { siteConfig } from "./siteConfig";
 
 const features = [
   {
-    iconSrc: "/images/schedule_icon.png",
+    iconSrc: "/images/スケジュール管理.png",
+    width: 390,
+    height: 393,
     title: "スケジュール管理",
     text: "旅行の予定を日ごとに整理。<br />時間ごとの計画も簡単に<br />作成できます。",
   },
   {
-    iconSrc: "/images/checklist_icon.png",
+    iconSrc: "/images/チェックリスト.png",
+    width: 389,
+    height: 389,
     title: "チェックリスト",
-    text: "持ち物や行きたい所を<br />リスト化できます。",
+    text: "持ち物や行きたい場所を<br />一緒に整理して<br />準備漏れを減らせます。",
   },
   {
-    iconSrc: "/images/camera_icon.png",
+    iconSrc: "/images/しおり共有.png",
+    width: 1254,
+    height: 1254,
+    title: "しおり共有",
+    text: "一緒に行く人としおりを共有して、<br />予定をみんなで更新できます。",
+  },
+  {
+    iconSrc: "/images/思い出の記録.png",
+    width: 563,
+    height: 567,
     title: "思い出の記録",
-    text: "旅の素敵な思い出を<br />写真で残せます。",
-  },
-  {
-    iconSrc: "/images/place_icon.png",
-    title: "地図で場所を確認",
-    text: "行きたい場所を地図上で確認して、<br />スムーズに旅を楽しめます。",
+    text: "写真やメモを残して、<br />旅行のあとも思い出を<br />振り返れます。",
   },
 ];
 
 const steps = [
   {
     iconSrc: "/images/旅行を計画.png",
+    width: 645,
+    height: 588,
     iconClassName: "stepIconImagePlan",
     title: "旅行を計画",
-    text: "voyageを使ってスケジュールや<br />持ち物を事前に準備",
+    text: "スケジュールやチェックリストを<br />作成して旅行の計画を立てる",
   },
   {
-    iconSrc: "/images/旅を楽しむ.png",
+    iconSrc: "/images/みんなで共有して作る.png",
+    width: 716,
+    height: 524,
     iconClassName: "stepIconImageFlight",
-    title: "旅を楽しむ",
-    text: "voyageでスケジュールを<br />確認しながらスムーズに行動",
+    title: "みんなで共有して作る",
+    text: "一緒に行く人としおりを共有して<br />予定や行きたい場所をシェアする",
   },
   {
-    iconSrc: "/images/思い出を記録.png",
+    iconSrc: "/images/旅先でしおりを見る.png",
+    width: 629,
+    height: 502,
     iconClassName: "stepIconImageCamera",
-    title: "思い出を記録",
-    text: "写真やメモを残して<br />旅の記録を保存",
+    title: "旅行中にしおりを見る",
+    text: "共有したしおりを見ながら<br />当日の移動や予定確認もスムーズ",
   },
   {
     iconSrc: "/images/思い出を振り返る.png",
+    width: 566,
+    height: 481,
     iconClassName: "stepIconImageHeart",
-    title: "思い出を振り返る",
-    text: "いつでも見返して<br />旅の思い出を楽しめます",
+    title: "思い出を残して振り返る",
+    text: "写真やメモを残して<br />旅行のあとも見返せます",
   },
 ];
 
 const screenshots = [
-  { label: "しおり", imageSrc: "/images/iPhone_しおり.png" },
-  { label: "しおり共有", imageSrc: "/images/iPhone_しおり共有.png" },
-  { label: "スケジュール", imageSrc: "/images/iPhone_スケジュール一覧.png" },
-  { label: "スケジュール詳細", imageSrc: "/images/iPhone_スケジュール詳細.png" },
-  { label: "チェックリスト", imageSrc: "/images/iPhone_チェックリスト.png" },
+  { label: "しおり一覧", 
+    imageSrc: "/images/iPhone_しおり.png", 
+    width: 599, height: 1151 },
+  {
+    label: "しおり共有",
+    imageSrc: "/images/iPhone_しおり共有.png",
+    width: 643,
+    height: 1233,
+  },
+  {
+    label: "スケジュール一覧",
+    imageSrc: "/images/iPhone_スケジュール一覧.png",
+    width: 641,
+    height: 1232,
+  },
+  {
+    label: "スケジュール詳細",
+    imageSrc: "/images/iPhone_スケジュール詳細.png",
+    width: 600,
+    height: 1152,
+  },
+  {
+    label: "チェックリスト",
+    imageSrc: "/images/iPhone_チェックリスト.png",
+    width: 650,
+    height: 1234,
+  },
 ];
 
-const APP_STORE_URL =
-  "https://apps.apple.com/jp/app/voyage-%E6%97%85%E3%81%AE%E3%81%97%E3%81%8A%E3%82%8A%E4%BD%9C%E6%88%90/id6759196614";
-const TERMS_OF_SERVICE_URL = "https://voyage.lifebox.co.jp/terms-of-service";
-const PRIVACY_POLICY_URL = "https://voyage.lifebox.co.jp/privacy-policy";
+const APP_STORE_URL = siteConfig.appStoreUrl;
+const TERMS_OF_SERVICE_URL = siteConfig.termsUrl;
+const PRIVACY_POLICY_URL = siteConfig.privacyUrl;
 const CONTACT_EMAIL = "nao.ohashi@lifebox.co.jp";
 const CONTACT_SUBJECT_PREFIX = "voyage LPからのお問い合わせ";
 const CONTACT_MODAL_SCRIPT = `
@@ -143,11 +182,38 @@ const CONTACT_MODAL_SCRIPT = `
 })();
 `;
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: siteConfig.name,
+  applicationCategory: "TravelApplication",
+  operatingSystem: "iOS",
+  inLanguage: "ja-JP",
+  url: siteConfig.url,
+  downloadUrl: APP_STORE_URL,
+  image: `${siteConfig.url}/images/voyage_icon.png`,
+  description: siteConfig.description,
+  featureList: features.map((feature) => feature.title),
+  publisher: {
+    "@type": "Organization",
+    name: siteConfig.companyName,
+    url: siteConfig.url,
+  },
+};
+
 export default function Home() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <img src="/images/voyage_logo.png" alt="voyage" className={styles.logo} />
+        <Image
+          src="/images/voyage_logo.png"
+          alt="voyageのロゴ"
+          width={1983}
+          height={793}
+          sizes="(max-width: 640px) 100px, 120px"
+          className={styles.logo}
+          priority
+        />
         <nav className={styles.nav}>
           <a href="#features">機能紹介</a>
           <a href="#howto">使い方</a>
@@ -178,32 +244,34 @@ export default function Home() {
           </h1>
           <p>
             <span className={styles.heroLeadDesktop}>
-              voyageは、旅の計画を「しおり」として作れるアプリです。<br />
-              行きたい場所を調べたり、スケジュールを考えたり、持ち物を準備したり。<br />
-              そんな旅の準備の時間も、きっと旅の楽しみのひとつ。
+              voyageは、旅行の計画から思い出までを<br />ひとつのしおりにまとめられる旅行アプリです。<br />
+              スケジュールや持ち物をひとつにまとめて、みんなで共有しながら作れて、<br />
+              旅行のあとには写真やメモも思い出として残せます。
             </span>
             <span className={styles.heroLeadMobile}>
-              voyageは、旅の計画を「しおり」として
+              voyageは、旅行の計画から思い出までを
               <br />
-              まとめて残せるアプリです。
+              ひとつのしおりにまとめられる
               <br />
-              行きたい場所を調べたり、
+              旅行アプリです。
               <br />
-              スケジュールを考えたり、
+              スケジュールや持ち物を
               <br />
-              持ち物を準備したり。
+              ひとつにまとめて
               <br />
-              そんな準備の時間まで、
+              みんなで共有しながら作れて、
               <br />
-              旅の楽しみに変えてくれます。
+              旅行のあとには写真やメモも
+              <br />
+              残せます。
             </span>
           </p>
 
           <ul className={styles.heroFeatureList}>
-            <li>旅行のスケジュール管理</li>
-            <li>チェックリスト作成</li>
-            <li>メモ・写真で思い出を記録</li>
-            <li>リマインド設定もできる</li>
+            <li>旅行のスケジュール作成</li>
+            <li>みんなでしおりを共有して作成</li>
+            <li>持ち物や行きたい場所のチェックリストを作成</li>
+            <li>写真やメモで思い出を残す</li>
           </ul>
 
           <a
@@ -213,9 +281,12 @@ export default function Home() {
             rel="noreferrer"
             aria-label="Download on the App Store"
           >
-            <img
+            <Image
               src="/images/download-on-the-app-store.svg"
               alt="Download on the App Store"
+              width={120}
+              height={40}
+              sizes="(max-width: 640px) 175px, 190px"
               className={styles.appStoreBadgeImage}
             />
           </a>
@@ -224,41 +295,49 @@ export default function Home() {
         <div className={styles.heroShowcaseMobile}>
           <div className={styles.heroFeatureStack}>
             <div className={styles.heroFeaturePill}>
-              旅行の
+              みんなで
               <br />
-              スケジュール管理
+              しおりを共有
             </div>
             <div className={styles.heroFeaturePill}>
-              チェックリスト
+              旅行の予定を
               <br />
-              作成
+              ひとつに整理
             </div>
           </div>
           <div className={styles.heroShowcasePhone}>
-            <img
+            <Image
               src="/images/toppage.png"
-              alt="voyage app top page"
+              alt="voyageのトップ画面"
+              width={670}
+              height={1151}
+              sizes="164px"
+              priority
               className={styles.heroShowcasePhoneImage}
             />
           </div>
           <div className={`${styles.heroFeatureStack} ${styles.heroFeatureStackRight}`}>
             <div className={styles.heroFeaturePill}>
-              メモ・写真で
+              写真・メモで
               <br />
-              思い出を記録
+              思い出を残す
             </div>
             <div className={styles.heroFeaturePill}>
-              リマインド設定も
+              旅行のあとも
               <br />
-              できる
+              振り返れる
             </div>
           </div>
         </div>
 
         <div className={styles.phoneMock}>
-          <img
+          <Image
             src="/images/toppage.png"
-            alt="voyage app top page"
+            alt="voyageのトップ画面"
+            width={670}
+            height={1151}
+            sizes="(max-width: 900px) 320px, 360px"
+            priority
             className={styles.phoneImage}
           />
         </div>
@@ -267,14 +346,16 @@ export default function Home() {
       <section id="features" className={styles.section}>
         <h2>voyageでできること</h2>
         <div className={styles.underline} />
-
         <div className={styles.featureGrid}>
           {features.map((feature) => (
             <div className={styles.featureCard} key={feature.title}>
               <div className={styles.featureIcon}>
-                <img
+                <Image
                   src={feature.iconSrc}
                   alt={feature.title}
+                  width={feature.width}
+                  height={feature.height}
+                  sizes="(max-width: 640px) 76px, (max-width: 900px) 88px, 100px"
                   className={styles.featureIconImage}
                 />
               </div>
@@ -295,12 +376,12 @@ export default function Home() {
       <section id="howto" className={styles.howto}>
         <h2>
           <span className={styles.howtoTitleDesktop}>
-            旅行の計画から思い出まで、これひとつで
+            旅行の計画から思い出まで、これひとつ
           </span>
           <span className={styles.howtoTitleMobile}>
             旅行の計画から思い出まで、
             <br />
-            これひとつで
+            これひとつ
           </span>
         </h2>
 
@@ -308,9 +389,12 @@ export default function Home() {
           {steps.map((step, index) => (
             <div className={styles.stepItem} key={step.title}>
               <div className={styles.stepIcon}>
-                <img
+                <Image
                   src={step.iconSrc}
                   alt={step.title}
+                  width={step.width}
+                  height={step.height}
+                  sizes="(max-width: 640px) 54px, (max-width: 900px) 60px, 60px"
                   className={`${styles.stepIconImage} ${styles[step.iconClassName]}`}
                 />
               </div>
@@ -330,15 +414,22 @@ export default function Home() {
       </section>
 
       <section id="screenshots" className={styles.section}>
-        <h2>アプリ画面</h2>
+        <h2>voyageのアプリ画面</h2>
+        <p className={styles.sectionLead}>
+          しおり共有、スケジュール確認、チェックリスト、思い出の記録まで、
+          旅行の流れに沿って使える画面です。
+        </p>
 
         <div className={styles.screenshotGrid}>
           {screenshots.map((screenshot) => (
             <div className={styles.screenshotItem} key={screenshot.label}>
               {screenshot.imageSrc ? (
-                <img
+                <Image
                   src={screenshot.imageSrc}
                   alt={screenshot.label}
+                  width={screenshot.width}
+                  height={screenshot.height}
+                  sizes="(max-width: 640px) 148px, (max-width: 900px) 170px, 200px"
                   className={styles.screenshotRawImage}
                 />
               ) : (
@@ -354,15 +445,18 @@ export default function Home() {
 
       <section className={styles.cta}>
         <div className={styles.ctaIcon}>
-          <img
+          <Image
             src="/images/voyage_icon.png"
-            alt="voyage icon"
+            alt="voyageのアプリアイコン"
+            width={1254}
+            height={1254}
+            sizes="(max-width: 640px) 74px, 90px"
             className={styles.ctaIconImage}
           />
         </div>
         <div>
           <h2>さあ、voyageをはじめよう</h2>
-          <p>今すぐダウンロードして、あなただけの素敵な旅を計画しましょう。</p>
+          <p>今すぐダウンロードして、素敵な旅のしおりを作りましょう。</p>
         </div>
         <a className={styles.ctaButton} href={APP_STORE_URL} target="_blank" rel="noreferrer">
           App Storeでダウンロード
@@ -370,7 +464,14 @@ export default function Home() {
       </section>
 
       <footer className={styles.footer}>
-        <img src="/images/voyage_logo.png" alt="voyage" className={styles.logo} />
+        <Image
+          src="/images/voyage_logo.png"
+          alt="voyageのロゴ"
+          width={1983}
+          height={793}
+          sizes="(max-width: 640px) 100px, 120px"
+          className={styles.logo}
+        />
         <nav>
           <a href={TERMS_OF_SERVICE_URL} target="_blank" rel="noreferrer">利用規約</a>
           <a href={PRIVACY_POLICY_URL} target="_blank" rel="noreferrer">プライバシーポリシー</a>
@@ -463,6 +564,10 @@ export default function Home() {
         </div>
       </div>
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <script dangerouslySetInnerHTML={{ __html: CONTACT_MODAL_SCRIPT }} />
     </main>
   );
